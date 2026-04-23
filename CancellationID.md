@@ -13,3 +13,18 @@ private enum CancelID { case debounce }
 private static let debounceID = "debounce"
 .cancellable(id: Self.debounceID, cancelInFlight: true)
 ```
+
+
+- .cancellable(id:) で登録して .cancel(id:) でキャンセルします。
+
+```
+// ① このEffectを "debounce" というIDで登録する
+return .run { send in
+    try await Task.sleep(for: .milliseconds(500))
+    await send(.searchButtonTapped)
+}
+.cancellable(id: Self.debounceID, cancelInFlight: true)
+
+// ② 同じIDを指定してキャンセルする
+return .cancel(id: Self.debounceID)
+```
