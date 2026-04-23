@@ -28,3 +28,16 @@ return .run { send in
 // ② 同じIDを指定してキャンセルする
 return .cancel(id: Self.debounceID)
 ```
+
+流れとしては
+
+```
+「ダ」入力 → .run を debounceID で登録
+「ッ」入力 → 同じ debounceID で新しい .run を登録
+            → cancelInFlight: true なので前の .run が自動キャンセル
+「ク」入力 → 同じ debounceID で新しい .run を登録
+            → 前の .run が自動キャンセル
+3文字未満に戻る → .cancel(id: debounceID) で明示的にキャンセル
+```
+
+同じIDを .cancellable と .cancel の両方に指定することで紐付けが成立しています！
