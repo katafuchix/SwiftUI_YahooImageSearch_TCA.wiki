@@ -21,3 +21,14 @@ Binding(
 
 計算プロパティというより**「読み書きの処理をカスタマイズしたBinding」**という方が正確です。
 TCAでSwiftUIの双方向バインディングが必要なときの定番パターンです！
+
+
+
+### getが呼ばれるタイミング
+Viewが描画されるとき
+store.isShowingDetail が変わって再描画されるとき
+
+### setが呼ばれるタイミング
+fullScreenCover が閉じられたとき（isPresented が true → false になるとき）
+
+
