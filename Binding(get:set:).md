@@ -31,4 +31,21 @@ store.isShowingDetail が変わって再描画されるとき
 ### setが呼ばれるタイミング
 fullScreenCover が閉じられたとき（isPresented が true → false になるとき）
 
+- 流れとしては：
 
+```
+画像タップ
+→ store.send(.imageTapped)
+→ State.isShowingDetail = true
+→ get が呼ばれて true を返す
+→ fullScreenCover が開く
+
+✕ボタンで閉じる
+→ set が呼ばれて false が渡ってくる
+→ store.send(.detailDismissed)
+→ State.isShowingDetail = false
+→ get が呼ばれて false を返す
+→ fullScreenCover が閉じる
+```
+
+get と set は全く別のタイミングで独立して動きます！
