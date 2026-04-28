@@ -13,7 +13,8 @@ await store.send(.searchButtonTapped) {
 ただし今回のテストで1箇所だけ #expect を使っています：
 
 ```
-wift// isButtonEnabledはcomputedPropertyなのでStateに含まれない
+swift
+// isButtonEnabledはcomputedPropertyなのでStateに含まれない
 // sendのクロージャでは検証できないので#expectで別途確認している
 #expect(store.state.isButtonEnabled == true)
 ```
