@@ -1,0 +1,23 @@
+Binding(get:set:) はSwiftUIの機能で、読み取りと書き込みを自分でカスタマイズしたBindingを作るものです。
+
+```
+Binding(
+    get: { store.isShowingDetail },      // 読み取り：Stateから値を取得
+    set: { if !$0 { store.send(.detailDismissed) } }  // 書き込み：Actionを発火
+)
+```
+
+通常の @State なら $isShowingDetail と書くだけで自動でBindingが作られますが、
+TCAの場合はStateの変更を必ずActionを通して行う必要があるので、set の中で store.send() を呼んでいます。
+
+selectedImage も同じです：
+
+```
+Binding(
+    get: { store.selectedImage },                          // Stateから読む
+    set: { store.send(.selectedImageChanged($0)) }         // Actionで書く
+)
+```
+
+計算プロパティというより**「読み書きの処理をカスタマイズしたBinding」**という方が正確です。
+TCAでSwiftUIの双方向バインディングが必要なときの定番パターンです！
